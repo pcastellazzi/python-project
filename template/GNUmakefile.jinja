@@ -23,7 +23,7 @@ clean:
 install:
 	uv sync
 	prek install --hook-type pre-push
-	reuse download --all
+	uvx reuse download --all
 
 
 .PHONY: check

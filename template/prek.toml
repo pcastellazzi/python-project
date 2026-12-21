@@ -3,7 +3,7 @@ minimum_prek_version = "0.5.0"
 
 [[repos]]
 repo = "https://github.com/google/osv-scanner/"
-rev = "b56b5191101d5f27d4787d5583d8d01e9518a7af"  # frozen: v2.4.0
+rev = "02f96a40691c2d155fdda799af436e111231e365"  # frozen: v2.7.1
 
 [[repos.hooks]]
 id = "osv-scanner"
@@ -16,15 +16,15 @@ hooks = [{id = "gitleaks"}]
 
 [[repos]]
 repo = "https://github.com/fsfe/reuse-tool"
-rev = "a1bb792acda6fd0724936b4ebbdbc8eceb9c0459"  # frozen: v6.2.0
+rev = "ea739bff9c6daa1c4c8a5c5dfd069f3fb0374728"  # frozen: v6.3.0
 hooks = [{id = "reuse-lint-file"}]
 
 [[repos]]
 repo = "https://github.com/astral-sh/uv-pre-commit"
-rev = "d9fca3320346514799461a80b0753eb45d707d46"  # frozen: 0.11.28
+rev = "2eebb15a678f00f4bbce9fd2eea72aa5213b3dbd"  # frozen: 0.13.15
 hooks = [{id = "uv-lock"}, {id = "uv-sync"}]
 
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "01a675ea018f2fb714478a5ffb83fcea8374bb06"  # frozen: v0.15.21
+rev = "38633d9dcfcefeec97cfd6ca7d3466f08dd696d4"  # frozen: v0.17.7
 hooks = [{id = "ruff-check"}, {id = "ruff-format"}]

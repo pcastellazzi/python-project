@@ -5,7 +5,7 @@ set -euo pipefail
 IFS=$'\n\t'
 
 GH_API_URI=https://api.github.com
-MACROS=$(dirname "$0")/../macros.jinja
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}" )/.." >/dev/null 2>&1 && pwd)"
 
 gh_get_tags() {
 	local repo=$1
@@ -33,11 +33,18 @@ latest_minor() {
     '
 }
 
+update_copier() {
+	local latest_minor=$1
+	local line="  default: 3.$((latest_minor - 2))"
+	sed -i'' "12s/.*/${line}/" "${PROJECT_ROOT}/copier.yml"
+}
+
 update_macros() {
 	local latest_minor=$1
-	local line="{%- set PYTHON_MINOR_RANGE = range(10, $((latest_minor + 1))) -%}"
-	sed -i'' "1s/.*/${line}/" "${MACROS}"
+	local line="{%- set PYTHON_MINOR_RANGE = range($((latest_minor - 2)), $((latest_minor + 1))) -%}"
+	sed -i'' "1s/.*/${line}/" "${PROJECT_ROOT}/macros.jinja"
 }
 
 python_minor=$(gh_get_tags python/cpython | latest_minor)
+update_copier "${python_minor}"
 update_macros "${python_minor}"

@@ -13,7 +13,6 @@ are linked below:
 - [git](https://git-scm.com/)
 - [make](https://www.gnu.org/software/make/)
 - [prek](https://prek.j178.dev/)
-- [reuse](https://reuse.software/)
 - [uv](https://docs.astral.sh/uv/)
 
 To start a new project, run the following command, replacing `<PROJECT-PATH>`
